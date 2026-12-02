@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: atlas-iran-amirreza-ai
+    runtime: node
+    plan: starter
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AI_MODEL
+        value: gpt-4o-mini
+      - key: ALLOWED_ORIGINS
+        value: https://appassets.androidplatform.net
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: AI_CLIENT_TOKEN
+        generateValue: true
+      - key: TOMTOM_API_KEY
+        sync: false
